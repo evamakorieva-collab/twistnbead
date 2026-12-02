@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Artifakt+Element:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -20,10 +20,15 @@
             cyanbrand: '#00BCD4',
             purplebrand: '#AA00FF',
             pinkbg: '#FFF0F5',
+            gold: '#FAAF40',
+            yellow: '#FFC300',
+            'special-cyan': '#00A8C1',
+            'gray-dark4': '#333333',
+            'banner-bg': '#DDDDDD',
           },
           fontFamily: {
-            display: ['Fredoka', 'system-ui', 'sans-serif'],
-            body: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Artifakt Element', 'Arial', 'sans-serif'],
+            body: ['Artifakt Element', 'Arial', 'sans-serif'],
           },
           animation: {
             'bounce-slight': 'bounce-slight 0.6s infinite alternate',
@@ -48,7 +53,7 @@
     }
   </script>
   <style>
-    :root { --hotpink: #FF1493; --brightyellow: #FFD700; --tealbrand: #00BFA5; --cyanbrand: #00BCD4; --purplebrand: #AA00FF; }
+    :root { --hotpink: #FF1493; --brightyellow: #FFD700; --tealbrand: #00BFA5; --cyanbrand: #00BCD4; --purplebrand: #AA00FF; --gold: #FAAF40; --yellow: #FFC300; --special-cyan: #00A8C1; --gray-dark4: #333333; --banner-bg: #DDDDDD; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { overflow-x: hidden; }
@@ -73,43 +78,45 @@
     .dot.off { background: #e5e7eb; }
     .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.9); }
     .step-number { width: 28px; height: 28px; border-radius: 50%; background: var(--hotpink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0; }
+    .btn-primary { background: var(--gold); color: #fff; transition: background 0.25s ease; }
+    .btn-primary:hover { background: var(--yellow); }
+    .btn-secondary { background: var(--special-cyan); color: #fff; transition: background 0.25s ease; }
+    .btn-secondary:hover { background: #008fa3; }
   </style>
 </head>
 <body class="text-ink font-body antialiased bg-[#FFF0F5]">
   <!-- ========== NAVIGATION ========== -->
-  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-pink-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToTop()">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-hotpink to-purplebrand flex items-center justify-center text-white shadow-sticker text-xl">✨</div>
-          <span class="font-display font-bold text-xl tracking-tight text-slate-900">TWIST <span class="text-hotpink">n</span> BEAD</span>
-        </div>
-        <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
-          <a href="#hero" class="text-slate-600 hover:text-hotpink transition">Home</a>
-          <a href="#activities" class="text-slate-600 hover:text-hotpink transition">Crafts</a>
-          <a href="#projects" class="text-slate-600 hover:text-hotpink transition">Guides</a>
-          <a href="#gallery" class="text-slate-600 hover:text-hotpink transition">Gallery</a>
-          <a href="#about" class="text-slate-600 hover:text-hotpink transition">About</a>
-          <a href="#book" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-hotpink text-white text-xs font-bold tracking-wide hover:bg-pink-600 transition shadow-sticker">✨ Book a Session</a>
-        </div>
-        <div class="md:hidden flex items-center">
-          <button id="mobileMenuBtn" class="text-slate-900 hover:text-hotpink focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-          </button>
-        </div>
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 h-[56px] grid grid-cols-[2vw_1fr_4vw] align-items-center text-gray-dark4 font-display text-[14px]">
+    <div class="hidden"></div>
+    <div class="flex items-center justify-between w-full px-4">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToTop()">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-hotpink to-purplebrand flex items-center justify-center text-white shadow-sticker">✨</div>
+        <span class="font-display font-bold text-sm tracking-tight text-gray-dark4">TWIST <span class="text-hotpink">n</span> BEAD</span>
       </div>
-    </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-pink-200 bg-white/90 backdrop-blur">
-      <div class="px-4 py-4 space-y-4">
-        <a href="#hero" class="block text-hotpink font-bold text-sm py-2" onclick="closeMenu()">Home</a>
-        <a href="#activities" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Crafts</a>
-        <a href="#projects" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Guides</a>
-        <a href="#gallery" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Gallery</a>
-        <a href="#about" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">About</a>
-        <a href="#book" class="block flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-hotpink text-white text-xs font-bold tracking-wide shadow-sticker" onclick="closeMenu()">✨ Book a Session</a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#hero" class="hover:text-hotpink transition">Home</a>
+        <a href="#activities" class="hover:text-hotpink transition">Crafts</a>
+        <a href="#projects" class="hover:text-hotpink transition">Guides</a>
+        <a href="#gallery" class="hover:text-hotpink transition">Gallery</a>
+        <a href="#about" class="hover:text-hotpink transition">About</a>
       </div>
+      <a href="#book" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap">✨ Book a Session</a>
     </div>
+    <div class="hidden"></div>
   </nav>
+  <div id="mobileMenuBtn" class="md:hidden fixed top-0 right-0 z-60 p-4 text-gray-dark4 hover:text-hotpink focus:outline-none">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+  </div>
+  <div id="mobileMenu" class="fixed top-[56px] left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 hidden">
+    <div class="px-4 py-4 space-y-4">
+      <a href="#hero" class="block text-hotpink font-bold text-sm py-2" onclick="closeMenu()">Home</a>
+      <a href="#activities" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Crafts</a>
+      <a href="#projects" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Guides</a>
+      <a href="#gallery" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Gallery</a>
+      <a href="#about" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">About</a>
+      <a href="#book" class="block flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gold text-white text-xs font-bold tracking-wide" onclick="closeMenu()">✨ Book a Session</a>
+    </div>
+  </div>
 
   <!-- ========== HERO ========== -->
   <section id="hero" class="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center overflow-hidden pt-16 pb-20 bg-white">
@@ -129,7 +136,7 @@
         Small hands, <span class="text-hotpink font-semibold">big ideas!</span> A vibrant kids' craft studio where creativity comes to life.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#book" class="btn-bounce px-8 py-4 rounded-3xl bg-gradient-to-r from-hotpink to-purplebrand text-white font-bold text-lg tracking-wide shadow-sticker hover:shadow-none transition-all flex items-center justify-center gap-2 group">
+        <a href="#book" class="btn-primary px-8 py-4 rounded-3xl text-lg font-bold tracking-wide flex items-center justify-center gap-2 group">
           <span>Book a Session</span>
           <svg class="w-5 h-5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
         </a>
@@ -160,7 +167,7 @@
             <span class="font-bold text-2xl text-hotpink">300ksh</span>
             <span class="text-sm text-slate-400">per design</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
         <!-- Plaster Moulding -->
         <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-2">
@@ -172,7 +179,7 @@
             <span class="font-bold text-2xl text-hotpink">1000ksh</span>
             <span class="text-sm text-slate-400">per mould</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
         <!-- Canvas Painting -->
         <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-3">
@@ -184,7 +191,7 @@
             <span class="font-bold text-xl text-hotpink">Small 600ksh</span>
             <span class="text-sm text-slate-400 ml-2">| Big 1000ksh</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
       </div>
     </div>
@@ -199,7 +206,7 @@
             <span class="font-bold text-2xl text-hotpink">1000ksh</span>
             <span class="text-sm text-slate-400">for 2 items</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
         <!-- Whiteboard Scribble -->
         <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-2">
@@ -211,7 +218,7 @@
             <span class="font-bold text-2xl text-hotpink">200ksh</span>
             <span class="text-sm text-slate-400">30 mins</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
         <!-- Bracelet Making -->
         <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-3">
@@ -223,7 +230,7 @@
             <span class="font-bold text-2xl text-hotpink">500ksh</span>
             <span class="text-sm text-slate-400">per bracelet</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
         <!-- Slime Making -->
         <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-1">
@@ -235,7 +242,7 @@
             <span class="font-bold text-2xl text-hotpink">700ksh</span>
             <span class="text-sm text-slate-400">per pot</span>
           </div>
-          <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
+          <button class="w-full py-3 rounded-lg btn-primary text-xs font-bold whitespace-nowrap">Book Now</button>
         </div>
       </div>
     </div>
@@ -266,7 +273,7 @@
               <span>•</span>
               <span>👶 Ages 4+</span>
             </div>
-            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">View Guide →</button>
+            <button class="w-full py-3 rounded-lg btn-secondary text-xs font-bold whitespace-nowrap">View Guide →</button>
           </div>
         </div>
         <!-- Project Card 2 -->
@@ -287,7 +294,7 @@
               <span>•</span>
               <span>👶 Ages 3+</span>
             </div>
-            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">View Guide →</button>
+            <button class="w-full py-3 rounded-lg btn-secondary text-xs font-bold whitespace-nowrap">View Guide →</button>
           </div>
         </div>
         <!-- Project Card 3 -->
@@ -308,7 +315,7 @@
               <span>•</span>
               <span>👶 Ages 5+</span>
             </div>
-            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">View Guide →</button>
+            <button class="w-full py-3 rounded-lg btn-secondary text-xs font-bold whitespace-nowrap">View Guide →</button>
           </div>
         </div>
       </div>
@@ -377,8 +384,8 @@
       <h2 class="font-display font-bold text-4xl sm:text-5xl text-slate-900 mb-6 text-gradient">Book a Creative Session</h2>
       <p class="text-slate-600 text-lg mb-10 max-w-xl mx-auto">Drop by our mall studio or reserve your spot in advance. Walk-ins welcome!</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mx-auto max-w-md mb-12">
-        <a href="https://www.tiktok.com/@twistnbead" target="_blank" class="btn-bounce px-6 py-4 rounded-3xl bg-hotpink text-white font-bold text-lg tracking-wide shadow-sticker flex items-center justify-center gap-2">📘 TikTok @twistnbead</a>
-        <a href="mailto:hello@twistnbead.co.ke" class="btn-bounce px-6 py-4 rounded-3xl bg-white border-2 border-pink-200 text-hotpink font-bold text-lg tracking-wide hover:bg-pink-50 transition shadow-sm flex items-center justify-center gap-2">✉️ Email Us</a>
+        <a href="https://www.tiktok.com/@twistnbead" target="_blank" class="btn-primary px-6 py-4 rounded-lg text-lg font-bold flex items-center justify-center gap-2">📘 TikTok @twistnbead</a>
+        <a href="mailto:hello@twistnbead.co.ke" class="btn-secondary px-6 py-4 rounded-lg text-lg font-bold flex items-center justify-center gap-2">✉️ Email Us</a>
       </div>
       <div class="flex justify-center gap-8 text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">
         <span>Face Painting 300ksh</span><span>Plaster Moulding 1000ksh</span><span>Canvas 600–1000ksh</span><span>Pipe-Cleaners 1000ksh</span><span>Whiteboard 200ksh</span><span>Bracelets 500ksh</span><span>Slime 700ksh</span>
@@ -411,7 +418,7 @@
         <div class="reveal-delay-3">
           <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-6">Follow Us</h4>
           <p class="text-sm text-slate-400 mb-6">Watch our craft tutorials and happy crafters on TikTok.</p>
-          <a href="https://www.tiktok.com/@twistnbead" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-hotpink text-white text-xs font-bold tracking-wide hover:bg-pink-600 transition shadow-sticker">🎵 @twistnbead</a>
+          <a href="https://www.tiktok.com/@twistnbead" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gold text-white text-xs font-bold tracking-wide">🎵 @twistnbead</a>
         </div>
       </div>
       <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
@@ -466,7 +473,7 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    document.querySelectorAll('.btn-bounce').forEach(function (btn) {
+    document.querySelectorAll('.btn-secondary').forEach(function (btn) {
       if (btn.textContent.indexOf('View Guide') !== -1) {
         btn.addEventListener('click', function () { alert('Coming soon! This step-by-step craft guide will open right here. 🎨'); });
       }
