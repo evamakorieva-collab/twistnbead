@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twist n Bead | Create • Play • Take Home</title>
-  <meta name="description" content="Twist n Bead - a fun kids' craft studio in the mall. Face painting, plaster moulding, canvas art, bracelets, slime and more." />
+  <meta name="description" content="Twist n Bead - kids craft studio in the mall. Face painting, plaster moulding, canvas art, bracelets, slime and more." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,6 @@
           animation: {
             'bounce-slight': 'bounce-slight 0.6s infinite alternate',
             float: 'float 5s ease-in-out infinite',
-            'float-rev': 'float-rev 4s ease-in-out infinite reverse',
           },
           keyframes: {
             'bounce-slight': {
@@ -38,10 +37,6 @@
             float: {
               '0%, 100%': { transform: 'translateY(0px)' },
               '50%': { transform: 'translateY(-14px)' },
-            },
-            'float-rev': {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-12px)' },
             },
           },
           boxShadow: {
@@ -57,28 +52,7 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { overflow-x: hidden; }
-    .shape-star {
-      position: absolute; width: 0; height: 0;
-      border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 20px solid var(--brightyellow);
-      opacity: 0.9; z-index: 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
-    }
-    .shape-star::after {
-      content: ''; position: absolute; top: -10px; left: -14px;
-      width: 0; height: 0;
-      border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 20px solid var(--brightyellow);
-      transform: rotate(-35deg);
-    }
-    .shape-heart {
-      position: absolute; width: 22px; height: 22px; background: var(--hotpink); transform: rotate(-45deg);
-      opacity: 0.9; z-index: 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
-    }
-    .shape-heart::after, .shape-heart::before {
-      content: ''; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--hotpink);
-    }
-    .shape-heart::after { top: -11px; left: 0; }
-    .shape-heart::before { top: 0; left: 11px; }
-    .shape-splat { position: absolute; border-radius: 40% 60% 70% 40% / 50% 60% 50% 50%; background: var(--cyanbrand); opacity: 0.12; z-index: 0; filter: blur(8px); }
-    .shape-circle { position: absolute; border-radius: 50%; background: var(--purplebrand); opacity: 0.10; z-index: 0; filter: blur(10px); }
+    .text-ink { color: #111827; }
     .btn-bounce { transition: all 0.25s cubic-bezier(0.2, 1.1, 0.4, 1); }
     .btn-bounce:hover { transform: translateY(-4px) scale(1.04); box-shadow: var(--sticker); }
     .btn-bounce:active { transform: translateY(-1px) scale(0.97); }
@@ -97,14 +71,13 @@
     .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 1.5px; }
     .dot.on { background: currentColor; }
     .dot.off { background: #e5e7eb; }
-    .placeholder-img { background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); position: relative; overflow: hidden; }
-    .placeholder-img::after { content: attr(data-emoji); position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem; opacity: 0.35; }
-    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.85); }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.9); }
+    .step-number { width: 28px; height: 28px; border-radius: 50%; background: var(--hotpink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0; }
   </style>
 </head>
-<body class="text-slate-900 font-body antialiased bg-[#FFF0F5]">
+<body class="text-ink font-body antialiased bg-[#FFF0F5]">
   <!-- ========== NAVIGATION ========== -->
-  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-pink-100">
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-pink-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <div class="flex items-center gap-2 cursor-pointer" onclick="scrollToTop()">
@@ -113,8 +86,8 @@
         </div>
         <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
           <a href="#hero" class="text-slate-600 hover:text-hotpink transition">Home</a>
-          <a href="#activities" class="text-slate-600 hover:text-hotpink transition">Activities</a>
-          <a href="#projects" class="text-slate-600 hover:text-hotpink transition">Craft Guides</a>
+          <a href="#activities" class="text-slate-600 hover:text-hotpink transition">Crafts</a>
+          <a href="#projects" class="text-slate-600 hover:text-hotpink transition">Guides</a>
           <a href="#gallery" class="text-slate-600 hover:text-hotpink transition">Gallery</a>
           <a href="#about" class="text-slate-600 hover:text-hotpink transition">About</a>
           <a href="#book" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-hotpink text-white text-xs font-bold tracking-wide hover:bg-pink-600 transition shadow-sticker">✨ Book a Session</a>
@@ -126,36 +99,34 @@
         </div>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-pink-100 bg-white/90 backdrop-blur">
+    <div id="mobileMenu" class="hidden md:hidden border-t border-pink-200 bg-white/90 backdrop-blur">
       <div class="px-4 py-4 space-y-4">
         <a href="#hero" class="block text-hotpink font-bold text-sm py-2" onclick="closeMenu()">Home</a>
-        <a href="#activities" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Activities</a>
-        <a href="#projects" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Craft Guides</a>
+        <a href="#activities" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Crafts</a>
+        <a href="#projects" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Guides</a>
         <a href="#gallery" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">Gallery</a>
         <a href="#about" class="block text-slate-600 hover:text-hotpink text-sm py-2 transition" onclick="closeMenu()">About</a>
         <a href="#book" class="block flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-hotpink text-white text-xs font-bold tracking-wide shadow-sticker" onclick="closeMenu()">✨ Book a Session</a>
       </div>
     </div>
   </nav>
+
   <!-- ========== HERO ========== -->
-  <section id="hero" class="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center overflow-hidden pt-16 pb-20">
-    <div class="shape-splat w-64 h-64 top-[-10%] left-[-5%]"></div>
-    <div class="shape-circle w-80 h-80 top-[10%] right-[-8%]"></div>
-    <div class="shape-splat w-48 h-48 bottom-[20%] right-[-10%] bg-tealbrand" style="opacity:0.14"></div>
-    <div class="shape-circle w-40 h-40 bottom-[10%] left-[-5%] bg-brightyellow" style="opacity:0.14"></div>
+  <section id="hero" class="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center overflow-hidden pt-16 pb-20 bg-white">
+    <div class="shape-splat w-64 h-64 top-[-10%] left-[-5%] bg-brightyellow" style="opacity:0.2"></div>
+    <div class="shape-circle w-80 h-80 top-[10%] right-[-8%] bg-purplebrand" style="opacity:0.1"></div>
     <div class="shape-star top-[20%] left-[12%] scale-125 animate-[float_5s_ease-in-out_infinite]" style="z-index:10"></div>
-    <div class="shape-heart top-[60%] right-[20%] scale-150 animate-[float-rev_4s_ease-in-out_infinite_reverse]" style="z-index:10"></div>
-    <div class="shape-star bottom-[35%] left-[60%] scale-100 animate-[float_6s_ease-in-out_infinite]" style="z-index:10"></div>
+    <div class="shape-heart top-[60%] right-[20%] scale-150 animate-[float_6s_ease-in-out_infinite]" style="z-index:10"></div>
 
     <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-pink-200 text-hotpink font-display font-bold text-sm uppercase tracking-widest shadow-sm mb-8 animate-bounce-slight">
-        🎉 New: Neon Glow Face Painting! 🎨
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-hotpink text-white font-display font-bold text-sm uppercase tracking-widest shadow-sticker mb-8 animate-bounce-slight">
+        🎨 Craft Studio in the Mall
       </div>
-      <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-tight mb-6 text-gradient drop-shadow-[0_4px_6px_rgba(255,20,147,0.25)]">
+      <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-tight mb-6 text-ink">
         Twist n Bead
       </h1>
       <p class="text-lg sm:text-xl text-slate-700 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-        Small hands, <span class="text-hotpink font-semibold">big ideas!</span> A vibrant kids' craft studio right here in the mall where creativity comes to life.
+        Small hands, <span class="text-hotpink font-semibold">big ideas!</span> A vibrant kids' craft studio where creativity comes to life.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#book" class="btn-bounce px-8 py-4 rounded-3xl bg-gradient-to-r from-hotpink to-purplebrand text-white font-bold text-lg tracking-wide shadow-sticker hover:shadow-none transition-all flex items-center justify-center gap-2 group">
@@ -171,33 +142,32 @@
         <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tealbrand animate-pulse"></span> Ages 3 &amp; up welcome</div>
         <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tealbrand animate-pulse"></span> Take home your art!</div>
       </div>
-    </div>
-  <!-- ========== ACTIVITIES MENU ========== -->
+  <!-- ========== ACTIVITIES (OFFERINGS & PRICING) ========== -->
   <section id="activities" class="py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <h2 class="font-display font-bold text-4xl sm:text-5xl text-slate-900 mb-4 text-gradient">Our Activities</h2>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-slate-900 mb-4 text-gradient">Our Craft Activities</h2>
         <p class="text-slate-600 text-lg max-w-xl mx-auto">Hands-on fun for small hands with big ideas! All prices in Ksh.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Face Painting -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-1">
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-1">
           <div class="absolute top-0 right-0 p-4 opacity-20">🎨</div>
           <div class="text-4xl sm:text-5xl mb-4">💋</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Face Painting</h3>
-          <p class="text-sm text-slate-500 mb-4">Neon paint that glows under blue light. Pick your favorite superhero or butterfly design!</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Face Painting</h3>
+          <p class="text-sm text-slate-600 mb-4">Neon paint that glows under blue light. Pick your favorite superhero or butterfly design!</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-2xl text-hotpink">300ksh</span>
             <span class="text-sm text-slate-400">per design</span>
           </div>
           <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
         </div>
-        <!-- Plaster Moulding Painting -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-2">
+        <!-- Plaster Moulding -->
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-2">
           <div class="absolute top-0 right-0 p-4 opacity-20">🦄</div>
           <div class="text-4xl sm:text-5xl mb-4">🎨</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Plaster Moulding Painting</h3>
-          <p class="text-sm text-slate-500 mb-4">Unicorns, butterflies, dinosaurs and more. Paint your own plaster keepsake!</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Plaster Moulding Painting</h3>
+          <p class="text-sm text-slate-600 mb-4">Unicorns, butterflies, dinosaurs and more. Paint your own plaster keepsake!</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-2xl text-hotpink">1000ksh</span>
             <span class="text-sm text-slate-400">per mould</span>
@@ -205,23 +175,26 @@
           <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
         </div>
         <!-- Canvas Painting -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-3">
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-3">
           <div class="absolute top-0 right-0 p-4 opacity-20">🖼️</div>
           <div class="text-4xl sm:text-5xl mb-4">🖌️</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Canvas Painting</h3>
-          <p class="text-sm text-slate-500 mb-4">Create your own masterpiece on canvas. Choose small or big size.</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Canvas Painting</h3>
+          <p class="text-sm text-slate-600 mb-4">Create your own masterpiece on canvas. Choose small or big size.</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-xl text-hotpink">Small 600ksh</span>
             <span class="text-sm text-slate-400 ml-2">| Big 1000ksh</span>
           </div>
           <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
         </div>
+      </div>
+    </div>
+  </section>
         <!-- Pipe-Cleaner Crafts -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-1">
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-1">
           <div class="absolute top-0 right-0 p-4 opacity-20">🦋</div>
           <div class="text-4xl sm:text-5xl mb-4">🧶</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Pipe-Cleaner Crafts</h3>
-          <p class="text-sm text-slate-500 mb-4">Make 2 fun items like butterflies, bees, flowers or bracelets with fuzzy pipe cleaners.</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Pipe-Cleaner Crafts</h3>
+          <p class="text-sm text-slate-600 mb-4">Make 2 fun items like butterflies, bees, flowers or bracelets with fuzzy pipe cleaners.</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-2xl text-hotpink">1000ksh</span>
             <span class="text-sm text-slate-400">for 2 items</span>
@@ -229,11 +202,11 @@
           <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
         </div>
         <!-- Whiteboard Scribble -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-2">
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-2">
           <div class="absolute top-0 right-0 p-4 opacity-20">✏️</div>
           <div class="text-4xl sm:text-5xl mb-4">🖍️</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Whiteboard Scribble &amp; Unwind</h3>
-          <p class="text-sm text-slate-500 mb-4">30 minutes of free drawing fun on our giant whiteboard. Perfect for wiggly artists!</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Whiteboard Scribble &amp; Unwind</h3>
+          <p class="text-sm text-slate-600 mb-4">30 minutes of free drawing fun on our giant whiteboard. Perfect for wiggly artists!</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-2xl text-hotpink">200ksh</span>
             <span class="text-sm text-slate-400">30 mins</span>
@@ -241,11 +214,11 @@
           <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
         </div>
         <!-- Bracelet Making -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-3">
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-3">
           <div class="absolute top-0 right-0 p-4 opacity-20">📿</div>
           <div class="text-4xl sm:text-5xl mb-4">💎</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Bracelet Making</h3>
-          <p class="text-sm text-slate-500 mb-4">String colorful beads into beautiful bracelets to wear or gift to a friend.</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Bracelet Making</h3>
+          <p class="text-sm text-slate-600 mb-4">String colorful beads into beautiful bracelets to wear or gift to a friend.</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-2xl text-hotpink">500ksh</span>
             <span class="text-sm text-slate-400">per bracelet</span>
@@ -253,11 +226,11 @@
           <button class="w-full py-3 rounded-2xl bg-hotpink text-white font-bold text-sm uppercase tracking-wider hover:bg-pink-600 transition btn-bounce">Book Now</button>
         </div>
         <!-- Slime Making -->
-        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-100 shadow-sm relative overflow-hidden reveal reveal-delay-1">
+        <div class="card-lift group rounded-3xl bg-white p-6 sm:p-8 border border-pink-200 shadow-sm relative overflow-hidden reveal reveal-delay-1">
           <div class="absolute top-0 right-0 p-4 opacity-20">💚</div>
           <div class="text-4xl sm:text-5xl mb-4">🧪</div>
-          <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Slime Making</h3>
-          <p class="text-sm text-slate-500 mb-4">Squishy, stretchy, glittery slime in your favorite colors. Sensory fun guaranteed!</p>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Slime Making</h3>
+          <p class="text-sm text-slate-600 mb-4">Squishy, stretchy, glittery slime in your favorite colors. Sensory fun guaranteed!</p>
           <div class="flex items-baseline gap-2 mb-6">
             <span class="font-bold text-2xl text-hotpink">700ksh</span>
             <span class="text-sm text-slate-400">per pot</span>
@@ -267,16 +240,16 @@
       </div>
     </div>
   </section>
-  <!-- ========== PROJECT INSPIRATION ========== -->
+  <!-- ========== PROJECT INSPIRATION (Instructables Style) ========== -->
   <section id="projects" class="py-24 bg-[#FFF0F5]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <h2 class="font-display font-bold text-4xl sm:text-5xl text-slate-900 mb-4 text-gradient">Craft Inspiration</h2>
-        <p class="text-slate-600 text-lg max-w-xl mx-auto">Instructables-style step-by-step guides you can try at our studio or at home.</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-slate-900 mb-4 text-gradient">Craft Guides</h2>
+        <p class="text-slate-600 text-lg max-w-xl mx-auto">Step-by-step project guides inspired by Instructables. Make it yourself at our studio or at home.</p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Project Card 1 -->
-        <div class="card-lift group rounded-3xl bg-white overflow-hidden border border-pink-100 shadow-sm reveal reveal-delay-1">
+        <div class="card-lift group rounded-3xl bg-white overflow-hidden border border-pink-200 shadow-sm reveal reveal-delay-1">
           <img src="1.jpg" alt="Pipe-cleaner butterfly craft" class="w-full h-48 lg:h-56 object-cover object-center" />
           <div class="p-6 sm:p-8">
             <div class="flex items-center gap-2 mb-3">
@@ -288,11 +261,16 @@
             </div>
             <h3 class="font-display font-bold text-xl text-slate-900 mb-3 leading-snug">How to Make a Pipe-Cleaner Butterfly</h3>
             <p class="text-slate-600 text-sm mb-6 leading-relaxed">Twist colorful pipe cleaners into wings and antennae, then add bead eyes for a cute fluttering friend you can take home.</p>
-            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">Read Guide →</button>
+            <div class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+              <span>⏱️ 20 mins</span>
+              <span>•</span>
+              <span>👶 Ages 4+</span>
+            </div>
+            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">View Guide →</button>
           </div>
         </div>
         <!-- Project Card 2 -->
-        <div class="card-lift group rounded-3xl bg-white overflow-hidden border border-pink-100 shadow-sm reveal reveal-delay-2">
+        <div class="card-lift group rounded-3xl bg-white overflow-hidden border border-pink-200 shadow-sm reveal reveal-delay-2">
           <img src="2.jpg" alt="Neon face painting craft" class="w-full h-48 lg:h-56 object-cover object-center" />
           <div class="p-6 sm:p-8">
             <div class="flex items-center gap-2 mb-3">
@@ -304,11 +282,16 @@
             </div>
             <h3 class="font-display font-bold text-xl text-slate-900 mb-3 leading-snug">Neon Face Paint Designs</h3>
             <p class="text-slate-600 text-sm mb-6 leading-relaxed">Glow-in-the-dark neon designs under blue light — from rainbows and stars to tigers and unicorns. Let your face be the canvas!</p>
-            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">Read Guide →</button>
+            <div class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+              <span>⏱️ 15 mins</span>
+              <span>•</span>
+              <span>👶 Ages 3+</span>
+            </div>
+            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">View Guide →</button>
           </div>
         </div>
         <!-- Project Card 3 -->
-        <div class="card-lift group rounded-3xl bg-white overflow-hidden border border-pink-100 shadow-sm reveal reveal-delay-3">
+        <div class="card-lift group rounded-3xl bg-white overflow-hidden border border-pink-200 shadow-sm reveal reveal-delay-3">
           <img src="3.jpg" alt="DIY glitter slime craft" class="w-full h-48 lg:h-56 object-cover object-center" />
           <div class="p-6 sm:p-8">
             <div class="flex items-center gap-2 mb-3">
@@ -320,7 +303,12 @@
             </div>
             <h3 class="font-display font-bold text-xl text-slate-900 mb-3 leading-snug">DIY Glitter Slime</h3>
             <p class="text-slate-600 text-sm mb-6 leading-relaxed">Mix glue, activator and glitter to make stretchy, squishy slime in every color of the rainbow. Sensory magic in a pot!</p>
-            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">Read Guide →</button>
+            <div class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+              <span>⏱️ 25 mins</span>
+              <span>•</span>
+              <span>👶 Ages 5+</span>
+            </div>
+            <button class="w-full py-3 rounded-2xl bg-white border-2 border-hotpink text-hotpink font-bold text-sm uppercase tracking-wider hover:bg-hotpink hover:text-white transition btn-bounce">View Guide →</button>
           </div>
         </div>
       </div>
@@ -334,7 +322,7 @@
         <p class="text-slate-600 text-lg max-w-xl mx-auto">Smiles, glitter and take-home treasures from our little artists.</p>
       </div>
       <div class="masonry reveal">
-        <div class="masonry-item"><img src="5.jpg" alt="Kids craft gallery" class="w-full rounded-2xl shadow-card object-cover object-center card-lift hover:shadow-sticker transition" /></div>
+        <div class="masonry-item"><img src="4.jpg" alt="Kids craft gallery" class="w-full rounded-2xl shadow-card object-cover object-center card-lift hover:shadow-sticker transition" /></div>
         <div class="masonry-item"><img src="Range.jpg" alt="Children crafting" class="w-full rounded-2xl shadow-card object-cover object-center card-lift hover:shadow-sticker transition" /></div>
         <div class="masonry-item"><img src="trunk.jpg" alt="Kids art projects" class="w-full rounded-2xl shadow-card object-cover object-center card-lift hover:shadow-sticker transition" /></div>
         <div class="masonry-item"><img src="Sticker.jpg" alt="Craft stickers" class="w-full rounded-2xl shadow-card object-cover object-center card-lift hover:shadow-sticker transition" /></div>
@@ -479,11 +467,10 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     document.querySelectorAll('.btn-bounce').forEach(function (btn) {
-      if (btn.textContent.indexOf('Read Guide') !== -1) {
+      if (btn.textContent.indexOf('View Guide') !== -1) {
         btn.addEventListener('click', function () { alert('Coming soon! This step-by-step craft guide will open right here. 🎨'); });
       }
     });
   </script>
 </body>
 </html>
-  </section>
